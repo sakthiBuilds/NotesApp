@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes App</title>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <h1>📝 My Notes</h1>
+    <button id="themeToggle" class="btn-theme" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
+  </header>
+
+  <main class="container">
+
+<!-- Add / Edit Note Form Section -->
+    <section class="note-form-section">
+      <form id="noteForm">
+        <fieldset class="note-fieldset">
+          <legend id="formTitle">Create a New Note</legend>
+
+          <input 
+            type="text" 
+            id="noteTitle" 
+            placeholder="Note Title..." 
+            maxlength="100"
+          >
+          <textarea 
+            id="noteContent" 
+            rows="4" 
+            placeholder="Write your note here..."
+          ></textarea>
+          
+          <div class="form-actions">
+            <button type="submit" id="saveBtn" class="btn-primary">Save Note</button>
+            <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel</button>
+          </div>
+          <!-- Validation / Feedback Message -->
+          <p id="feedbackMsg" class="feedback-msg"></p>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- Search & Sort Controls (Bonus Features) -->
+    <section class="controls-section">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="🔍 Search notes by title or content..."
+      >
+      <select id="sortSelect" aria-label="Sort Notes">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="alphabetical">A - Z (Title)</option>
+      </select>
+    </section>
+
+    <!-- Notes Display Grid -->
+    <section class="notes-section">
+      <div id="notesGrid" class="notes-grid">
+        <!-- Notes cards will be injected here by JavaScript -->
+      </div>
+      <!-- Empty State Message -->
+      <p id="emptyState" class="empty-state">No notes yet. Create your first note!</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>&copy 2026,Copyright -- Notes App</p>
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="notes.js"></script>
+</body>
+</html>
